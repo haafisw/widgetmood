@@ -115,7 +115,7 @@
         compare.style.setProperty('--line', k > .985 || k < .01 ? 0 : 1);
         const found = Math.round(k * 6);
         cColours.textContent = found;
-        cWidgets.textContent = Math.round(k * 4);
+        cWidgets.textContent = Math.round(k * 3);
         swatches.forEach((s, n) => s.style.setProperty('--s', n < found ? 1 : .3));
       }
     }
