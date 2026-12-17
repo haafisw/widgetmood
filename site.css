@@ -248,3 +248,5 @@ footer nav { display: flex; gap: 22px; } footer a:hover { color: var(--ink); }
 @media (max-width: 900px) {
   .compare.phone { --pw: min(290px, 74vw); }
 }
+.btn { white-space: nowrap; } .btn .apple-logo, .brand .logo { flex: none; }
+@media (max-width: 359px) { .nav-app { display: none; } }
