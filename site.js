@@ -61,6 +61,46 @@
   }, { threshold: .5 });
   $$('[data-count]').forEach((el) => countIO.observe(el));
 
+  // Widgets you can tap: each one steps through real pictures of its states.
+  const say = $('#tapSay');
+  $$('[data-tap]').forEach((b) => {
+    const kind = b.dataset.tap, frames = $$('img', b), labels = b.dataset.labels.split('|'), tick = $('.tick', b);
+    let at = 0, left = 1499, timer = 0;
+    const clock = () => { tick.textContent = `${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}`; };
+    const show = (n) => {
+      at = n;
+      frames.forEach((f, i) => f.classList.toggle('on', i === n));
+      b.setAttribute('aria-label', `${b.nextElementSibling.textContent} widget: ${labels[n]}. Tap to try it.`);
+      say.textContent = labels[n];
+      if (!tick) return;
+      clearInterval(timer); tick.classList.toggle('on', n > 0);
+      if (n === 0) left = 1499;
+      clock();
+      if (n === 1) timer = setInterval(() => { left = Math.max(0, left - 1); clock(); }, 1000);
+    };
+    b.addEventListener('click', (e) => {
+      const r = b.getBoundingClientRect(), key = e.detail === 0;   // detail 0: pressed with the keyboard
+      const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      if (kind === 'focus') {
+        const stop = !key && at > 0 && x > .66 && y > .6;
+        show(stop ? 0 : at === 1 ? 2 : 1);
+      } else if (kind === 'mood' && at === 0 && !key) {
+        const faces = [[.22, .41], [.5, .41], [.79, .41], [.34, .72], [.66, .72]];
+        const d = faces.map(([a, c]) => Math.hypot(a - x, c - y));
+        show(1 + d.indexOf(Math.min(...d)));
+      } else if (kind === 'mood' && !key) show(0);
+      else show((at + 1) % frames.length);
+    });
+  });
+
+  // New themes: one pack at a time.
+  const rail = $('#packRail');
+  $$('[data-pack]').forEach((c) => c.addEventListener('click', () => {
+    $$('[data-pack]').forEach((o) => o.setAttribute('aria-pressed', o === c));
+    $$('figure', rail).forEach((f) => { f.hidden = f.dataset.in !== c.dataset.pack; });
+    rail.scrollLeft = 0;
+  }));
+
   // Smooth FAQ open/close.
   $$('.faq details').forEach((d) => {
     const s = $('summary', d), a = $('.ans', d);
