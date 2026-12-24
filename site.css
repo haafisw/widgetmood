@@ -253,7 +253,7 @@ footer nav { display: flex; gap: 22px; } footer a:hover { color: var(--ink); }
 
 /* New in 1.1.0 */
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-#new { scroll-margin-top: 0; }
+#tap { scroll-margin-top: 0; }
 .new { padding-bottom: 40px; }
 .taps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 26px; }
 .tap { text-align: center; }
@@ -265,8 +265,8 @@ footer nav { display: flex; gap: 22px; } footer a:hover { color: var(--ink); }
 .tapw img.on { opacity: 1; }
 .tap h3 { font-size: 21px; letter-spacing: -.025em; margin: 22px 0 4px; }
 .tap p { color: var(--mute); font-size: 15px; line-height: 1.4; text-wrap: balance; }
-.packs-head { margin: 130px auto 34px; }
-.packs-head h2 { font-size: clamp(36px, 5vw, 60px); margin-top: 0; }
+.packs-head { margin: 130px auto 34px; scroll-margin-top: 90px; }
+.packs-head h2 { font-size: clamp(36px, 5vw, 60px); margin-top: 14px; }
 .packs { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-top: 30px; }
 .packs button { height: 44px; padding: 0 20px; border-radius: 999px; border: 1px solid var(--line); background: var(--soft); color: var(--ink); font: 600 15px/1 inherit; font-family: inherit; cursor: pointer; transition: background .3s, color .3s, transform .4s var(--ease); }
 .packs button:active { transform: scale(.96); }
@@ -291,4 +291,6 @@ footer nav { display: flex; gap: 22px; } footer a:hover { color: var(--ink); }
 .new { padding-bottom: 0; } .new + .sec { padding-top: 90px; }
 @media (min-width: 901px) { .gallery p, .gallery h3 { max-width: 210px; } .gallery .big-num { font-size: 72px; } .gallery .shot { width: 196px; right: 32px; } }
 .new .lede { text-wrap: balance; }
-@media (max-width: 480px) { .packs { gap: 7px; flex-wrap: nowrap; } .packs button { padding: 0 13px; font-size: 14px; } }
+@media (max-width: 480px) { .packs { gap: 5px; flex-wrap: nowrap; } .packs button { padding: 0 11px; font-size: 13px; } }
+/* Between tablet and desktop the gallery card is narrow: keep its text clear of the phone. */
+@media (min-width: 901px) and (max-width: 1140px) { .gallery p, .gallery h3 { max-width: 180px; } .gallery .big-num { font-size: 52px; } .gallery .shot { width: 172px; right: 22px; } }
