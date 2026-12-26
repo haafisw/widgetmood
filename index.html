@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Widgetmood: Widgets that match your mood</title>
-<meta name="description" content="Widgetmood makes iPhone widgets that take on the colours of your wallpaper. 69 themes, 1,100+ styles and widgets you can tap, for your Home and Lock Screen.">
+<meta name="description" content="Widgetmood makes iPhone widgets that take on the colours of your wallpaper. Themes for every mood and season, and widgets you can tap, for your Home and Lock Screen.">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0c0c0e" media="(prefers-color-scheme: dark)">
 <meta name="apple-itunes-app" content="app-id=6847757637">
@@ -22,7 +22,7 @@
 <link rel="icon" type="image/png" sizes="96x96" href="assets/favicon-96.png">
 <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
-<link rel="stylesheet" href="site.css?v=20261224c">
+<link rel="stylesheet" href="site.css?v=20261226b">
 </head>
 <body>
 
@@ -120,25 +120,77 @@
       </div>
       <p class="sr" id="tapSay" aria-live="polite"></p>
       <div class="sec-head packs-head" id="new">
-        <p class="eyebrow rv">New in 1.2.0</p>
-        <h2 class="display rv">Twelve little <span class="accent">worlds.</span></h2>
-        <p class="lede rv" style="--d:.08s">A goldfish in its bowl. A snowman in a snow globe. A mixtape that smiles. Each one restyles all your widgets in one tap, and so do the animals, bows and rockets.</p>
-        <div class="packs rv" style="--d:.16s" role="group" aria-label="Show themes"><button type="button" data-pack="worlds" aria-pressed="true">Worlds</button><button type="button" data-pack="animals" aria-pressed="false">Animals</button><button type="button" data-pack="girly" aria-pressed="false">Girly</button><button type="button" data-pack="bold" aria-pressed="false">Bold</button><button type="button" data-pack="designed" aria-pressed="false">Designed</button></div>
+        <p class="eyebrow rv">New in 1.3.0</p>
+        <h2 class="display rv">Three new widgets,<br>and a <span class="accent">cat.</span></h2>
+        <p class="lede rv" style="--d:.08s">Your battery, the sun and a kind line for every day. Plus a timer you can see from the Lock Screen.</p>
+        <!-- SOON: remove this line and every span class="v" once 1.3.0 is on the App Store -->
+        <p class="soon rv" style="--d:.12s">Coming soon. 1.3.0 is with Apple for review now, and it will be a free update.</p>
+      </div>
+      <div class="bento fresh">
+        <article class="tile t-3 rv">
+          <div class="wall" role="img" aria-label="Battery widgets: a cat standing on its charging battery at 64%, a cat asleep at 82% and a green ring"><img class="w2" src="assets/new/bat-cat.jpg" alt="" width="800" height="373" loading="lazy" decoding="async"><img class="w1" src="assets/new/bat-nap.jpg" alt="" width="440" height="440" loading="lazy" decoding="async"><img class="w1" src="assets/new/bat-ring.jpg" alt="" width="440" height="440" loading="lazy" decoding="async"></div>
+          <h3>Battery, but cuter.</h3>
+          <p>The cat naps on your battery and wakes up to charge. Prefer it plain? Pick the ring, the jar or the power bar.</p>
+        </article>
+        <article class="tile t-3 rv" style="--d:.08s">
+          <div class="wall" role="img" aria-label="Sun widgets showing the sun's path across the day, with sunset at 7:00 PM"><img class="w2" src="assets/new/sun-path.jpg" alt="" width="800" height="373" loading="lazy" decoding="async"><img class="w1" src="assets/new/sun-set.jpg" alt="" width="440" height="440" loading="lazy" decoding="async"><img class="w1" src="assets/new/sun-side.jpg" alt="" width="440" height="440" loading="lazy" decoding="async"></div>
+          <h3>Follow the sun.</h3>
+          <p>Sunrise, sunset and how long the day is, for your own city.</p>
+        </article>
+        <article class="tile t-3 rv">
+          <div class="wall" role="img" aria-label="Daily Line widgets with the words: Somewhere, bread is baking."><img class="w2" src="assets/new/line-kind.jpg" alt="" width="800" height="373" loading="lazy" decoding="async"><img class="w1" src="assets/new/line-page.jpg" alt="" width="440" height="440" loading="lazy" decoding="async"><img class="w1" src="assets/new/line-soft.jpg" alt="" width="440" height="440" loading="lazy" decoding="async"></div>
+          <h3>One kind line a day.</h3>
+          <p>A small, warm sentence for every date in the year. No two days are the same.</p>
+        </article>
+        <article class="tile t-3 rv" style="--d:.08s">
+          <div class="live" role="img" aria-label="A Focus timer with 18 minutes left, shown in the Dynamic Island and on the Lock Screen"><img class="isl" src="assets/new/live-island.jpg" alt="" width="860" height="282" loading="lazy" decoding="async"><b aria-hidden="true">9:41</b><img class="lck" src="assets/new/live-lock.jpg" alt="" width="860" height="271" loading="lazy" decoding="async"></div>
+          <h3>Your timer, in sight.</h3>
+          <p>Focus now counts down on the Lock Screen and in the Dynamic Island. Pause it right there. Needs iOS 26.</p>
+        </article>
+      </div>
+      <div class="sec-head packs-head" id="themes">
+        <h2 class="display rv">Dressed for every <span class="accent">season.</span></h2>
+        <p class="lede rv" style="--d:.08s">Twelve new themes for Valentine's, Lunar New Year, Ramadan and Eid. Twelve quiet ones in marble, leather, silk and linen. One tap restyles all your widgets.</p>
+        <div class="packs rv" style="--d:.16s" role="group" aria-label="Show themes"><button type="button" data-pack="seasons" aria-pressed="true">Seasons</button><button type="button" data-pack="quiet" aria-pressed="false">Quiet luxury</button><button type="button" data-pack="worlds" aria-pressed="false">Worlds</button><button type="button" data-pack="animals" aria-pressed="false">Animals</button><button type="button" data-pack="girly" aria-pressed="false">Girly</button><button type="button" data-pack="bold" aria-pressed="false">Bold</button><button type="button" data-pack="designed" aria-pressed="false">Designed</button></div>
       </div>
     </div>
     <div class="rail themes" id="packRail" tabindex="0" role="region" aria-label="Themes">
-      <figure data-in="worlds"><img src="assets/new/theme-goldfish.jpg" alt="Clock, calendar and more in the Goldfish theme" loading="lazy" decoding="async"><figcaption>Goldfish</figcaption></figure>
-      <figure data-in="worlds"><img src="assets/new/theme-snowglobe.jpg" alt="Clock, calendar and more in the Snow Globe theme" loading="lazy" decoding="async"><figcaption>Snow Globe</figcaption></figure>
-      <figure data-in="worlds"><img src="assets/new/theme-mixtape.jpg" alt="Clock, calendar and more in the Mixtape theme" loading="lazy" decoding="async"><figcaption>Mixtape</figcaption></figure>
-      <figure data-in="worlds"><img src="assets/new/theme-toadstool.jpg" alt="Clock, calendar and more in the Toadstool theme" loading="lazy" decoding="async"><figcaption>Toadstool</figcaption></figure>
-      <figure data-in="worlds"><img src="assets/new/theme-ramenbar.jpg" alt="Clock, calendar and more in the Ramen Bar theme" loading="lazy" decoding="async"><figcaption>Ramen Bar</figcaption></figure>
-      <figure data-in="worlds"><img src="assets/new/theme-littleghost.jpg" alt="Clock, calendar and more in the Little Ghost theme" loading="lazy" decoding="async"><figcaption>Little Ghost</figcaption></figure>
-      <figure data-in="worlds"><img src="assets/new/theme-stainedglass.jpg" alt="Clock, calendar and more in the Stained Glass theme" loading="lazy" decoding="async"><figcaption>Stained Glass</figcaption></figure>
-      <figure data-in="worlds"><img src="assets/new/theme-papercrane.jpg" alt="Clock, calendar and more in the Paper Crane theme" loading="lazy" decoding="async"><figcaption>Paper Crane</figcaption></figure>
-      <figure data-in="worlds"><img src="assets/new/theme-cactusclub.jpg" alt="Clock, calendar and more in the Cactus Club theme" loading="lazy" decoding="async"><figcaption>Cactus Club</figcaption></figure>
-      <figure data-in="worlds"><img src="assets/new/theme-starcard.jpg" alt="Clock, calendar and more in the Star Card theme" loading="lazy" decoding="async"><figcaption>Star Card</figcaption></figure>
-      <figure data-in="worlds"><img src="assets/new/theme-boardingpass.jpg" alt="Clock, calendar and more in the Boarding Pass theme" loading="lazy" decoding="async"><figcaption>Boarding Pass</figcaption></figure>
-      <figure data-in="worlds"><img src="assets/new/theme-lavalamp.jpg" alt="Clock, calendar and more in the Lava Lamp theme" loading="lazy" decoding="async"><figcaption>Lava Lamp</figcaption></figure>
+      <figure data-in="seasons"><img src="assets/new/theme-lovenote.jpg" alt="Clock, calendar and more in the Love Note theme" loading="lazy" decoding="async"><figcaption>Love Note</figcaption></figure>
+      <figure data-in="seasons"><img src="assets/new/theme-chocolatebox.jpg" alt="Clock, calendar and more in the Chocolate Box theme" loading="lazy" decoding="async"><figcaption>Chocolate Box</figcaption></figure>
+      <figure data-in="seasons"><img src="assets/new/theme-rosegarden.jpg" alt="Clock, calendar and more in the Rose Garden theme" loading="lazy" decoding="async"><figcaption>Rose Garden</figcaption></figure>
+      <figure data-in="seasons"><img src="assets/new/theme-candyhearts.jpg" alt="Clock, calendar and more in the Candy Hearts theme" loading="lazy" decoding="async"><figcaption>Candy Hearts</figcaption></figure>
+      <figure data-in="seasons"><img src="assets/new/theme-redlantern.jpg" alt="Clock, calendar and more in the Red Lantern theme" loading="lazy" decoding="async"><figcaption>Red Lantern</figcaption></figure>
+      <figure data-in="seasons"><img src="assets/new/theme-plumblossom.jpg" alt="Clock, calendar and more in the Plum Blossom theme" loading="lazy" decoding="async"><figcaption>Plum Blossom</figcaption></figure>
+      <figure data-in="seasons"><img src="assets/new/theme-luckyorange.jpg" alt="Clock, calendar and more in the Lucky Orange theme" loading="lazy" decoding="async"><figcaption>Lucky Orange</figcaption></figure>
+      <figure data-in="seasons"><img src="assets/new/theme-littlegoat.jpg" alt="Clock, calendar and more in the Little Goat theme" loading="lazy" decoding="async"><figcaption>Little Goat</figcaption></figure>
+      <figure data-in="seasons"><img src="assets/new/theme-crescentnight.jpg" alt="Clock, calendar and more in the Crescent Night theme" loading="lazy" decoding="async"><figcaption>Crescent Night</figcaption></figure>
+      <figure data-in="seasons"><img src="assets/new/theme-lanternglow.jpg" alt="Clock, calendar and more in the Lantern Glow theme" loading="lazy" decoding="async"><figcaption>Lantern Glow</figcaption></figure>
+      <figure data-in="seasons"><img src="assets/new/theme-ketupat.jpg" alt="Clock, calendar and more in the Ketupat theme" loading="lazy" decoding="async"><figcaption>Ketupat</figcaption></figure>
+      <figure data-in="seasons"><img src="assets/new/theme-gardentiles.jpg" alt="Clock, calendar and more in the Garden Tiles theme" loading="lazy" decoding="async"><figcaption>Garden Tiles</figcaption></figure>
+      <figure data-in="quiet" hidden><img src="assets/new/theme-blacktie.jpg" alt="Clock, calendar and more in the Black Tie theme" loading="lazy" decoding="async"><figcaption>Black Tie</figcaption></figure>
+      <figure data-in="quiet" hidden><img src="assets/new/theme-grandvoyage.jpg" alt="Clock, calendar and more in the Grand Voyage theme" loading="lazy" decoding="async"><figcaption>Grand Voyage</figcaption></figure>
+      <figure data-in="quiet" hidden><img src="assets/new/theme-countryclub.jpg" alt="Clock, calendar and more in the Country Club theme" loading="lazy" decoding="async"><figcaption>Country Club</figcaption></figure>
+      <figure data-in="quiet" hidden><img src="assets/new/theme-quilted.jpg" alt="Clock, calendar and more in the Quilted theme" loading="lazy" decoding="async"><figcaption>Quilted</figcaption></figure>
+      <figure data-in="quiet" hidden><img src="assets/new/theme-midnightdial.jpg" alt="Clock, calendar and more in the Midnight Dial theme" loading="lazy" decoding="async"><figcaption>Midnight Dial</figcaption></figure>
+      <figure data-in="quiet" hidden><img src="assets/new/theme-marble.jpg" alt="Clock, calendar and more in the Marble theme" loading="lazy" decoding="async"><figcaption>Marble</figcaption></figure>
+      <figure data-in="quiet" hidden><img src="assets/new/theme-fineleather.jpg" alt="Clock, calendar and more in the Fine Leather theme" loading="lazy" decoding="async"><figcaption>Fine Leather</figcaption></figure>
+      <figure data-in="quiet" hidden><img src="assets/new/theme-silk.jpg" alt="Clock, calendar and more in the Silk theme" loading="lazy" decoding="async"><figcaption>Silk</figcaption></figure>
+      <figure data-in="quiet" hidden><img src="assets/new/theme-quietline.jpg" alt="Clock, calendar and more in the Quiet Line theme" loading="lazy" decoding="async"><figcaption>Quiet Line</figcaption></figure>
+      <figure data-in="quiet" hidden><img src="assets/new/theme-softshapes.jpg" alt="Clock, calendar and more in the Soft Shapes theme" loading="lazy" decoding="async"><figcaption>Soft Shapes</figcaption></figure>
+      <figure data-in="quiet" hidden><img src="assets/new/theme-linen.jpg" alt="Clock, calendar and more in the Linen theme" loading="lazy" decoding="async"><figcaption>Linen</figcaption></figure>
+      <figure data-in="quiet" hidden><img src="assets/new/theme-denim.jpg" alt="Clock, calendar and more in the Denim theme" loading="lazy" decoding="async"><figcaption>Denim</figcaption></figure>
+      <figure data-in="worlds" hidden><img src="assets/new/theme-goldfish.jpg" alt="Clock, calendar and more in the Goldfish theme" loading="lazy" decoding="async"><figcaption>Goldfish</figcaption></figure>
+      <figure data-in="worlds" hidden><img src="assets/new/theme-snowglobe.jpg" alt="Clock, calendar and more in the Snow Globe theme" loading="lazy" decoding="async"><figcaption>Snow Globe</figcaption></figure>
+      <figure data-in="worlds" hidden><img src="assets/new/theme-mixtape.jpg" alt="Clock, calendar and more in the Mixtape theme" loading="lazy" decoding="async"><figcaption>Mixtape</figcaption></figure>
+      <figure data-in="worlds" hidden><img src="assets/new/theme-toadstool.jpg" alt="Clock, calendar and more in the Toadstool theme" loading="lazy" decoding="async"><figcaption>Toadstool</figcaption></figure>
+      <figure data-in="worlds" hidden><img src="assets/new/theme-ramenbar.jpg" alt="Clock, calendar and more in the Ramen Bar theme" loading="lazy" decoding="async"><figcaption>Ramen Bar</figcaption></figure>
+      <figure data-in="worlds" hidden><img src="assets/new/theme-littleghost.jpg" alt="Clock, calendar and more in the Little Ghost theme" loading="lazy" decoding="async"><figcaption>Little Ghost</figcaption></figure>
+      <figure data-in="worlds" hidden><img src="assets/new/theme-stainedglass.jpg" alt="Clock, calendar and more in the Stained Glass theme" loading="lazy" decoding="async"><figcaption>Stained Glass</figcaption></figure>
+      <figure data-in="worlds" hidden><img src="assets/new/theme-papercrane.jpg" alt="Clock, calendar and more in the Paper Crane theme" loading="lazy" decoding="async"><figcaption>Paper Crane</figcaption></figure>
+      <figure data-in="worlds" hidden><img src="assets/new/theme-cactusclub.jpg" alt="Clock, calendar and more in the Cactus Club theme" loading="lazy" decoding="async"><figcaption>Cactus Club</figcaption></figure>
+      <figure data-in="worlds" hidden><img src="assets/new/theme-starcard.jpg" alt="Clock, calendar and more in the Star Card theme" loading="lazy" decoding="async"><figcaption>Star Card</figcaption></figure>
+      <figure data-in="worlds" hidden><img src="assets/new/theme-boardingpass.jpg" alt="Clock, calendar and more in the Boarding Pass theme" loading="lazy" decoding="async"><figcaption>Boarding Pass</figcaption></figure>
+      <figure data-in="worlds" hidden><img src="assets/new/theme-lavalamp.jpg" alt="Clock, calendar and more in the Lava Lamp theme" loading="lazy" decoding="async"><figcaption>Lava Lamp</figcaption></figure>
       <figure data-in="animals" hidden><img src="assets/new/theme-bunnyhop.jpg" alt="Clock, calendar and more in the Bunny Hop theme" loading="lazy" decoding="async"><figcaption>Bunny Hop</figcaption></figure>
       <figure data-in="animals" hidden><img src="assets/new/theme-dinobuddy.jpg" alt="Clock, calendar and more in the Dino theme" loading="lazy" decoding="async"><figcaption>Dino</figcaption></figure>
       <figure data-in="animals" hidden><img src="assets/new/theme-kittycat.jpg" alt="Clock, calendar and more in the Kitty Cat theme" loading="lazy" decoding="async"><figcaption>Kitty Cat</figcaption></figure>
@@ -186,21 +238,25 @@
         <article class="tile t-2 peri rv" style="--d:.08s">
           <span class="ico " style="background:rgba(255,255,255,.2)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1"/><circle cx="12" cy="7.5" r="1"/><circle cx="15.5" cy="10" r="1"/></svg></span>
           <h3>One-tap themes.</h3>
-          <p>From Goldfish to Dark Academia. One tap restyles every widget.</p>
-          <div class="big-num" style="margin-top:26px"><span data-count="69">69</span></div><p>themes to try</p>
+          <p>From Love Note to Midnight Dial. One tap restyles every widget.</p>
+          <div class="big-num" style="margin-top:26px"><span data-count="93">93</span></div><p>themes<span class="v"> with 1.3.0</span></p>
         </article>
         <article class="tile t-3 rv">
           <span class="ico "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="16" height="7" rx="2"/></svg></span>
-          <h3>Sixteen kinds of widget.</h3>
-          <p>In three Home Screen sizes, plus the Lock Screen.</p>
-          <div class="plats"><span>Clock</span><span>Calendar</span><span>Mood</span><span>Habit</span><span>Water</span><span>Focus</span><span>Events</span><span>Reminders</span><span>Weather</span><span>Steps</span><span>Moon</span><span>Year</span><span>Photo</span><span>Countdown</span><span>Note</span><span>Palette</span></div>
+          <h3>Nineteen kinds of widget.</h3>
+          <p>In three Home Screen sizes, plus the Lock Screen.<span class="v"> Battery, Sun and Daily Line come with 1.3.0.</span></p>
+          <div class="plats"><span>Clock</span><span>Calendar</span><span>Mood</span><span>Habit</span><span>Water</span><span>Focus</span><span>Events</span><span>Reminders</span><span>Weather</span><span>Sun</span><span>Battery</span><span>Steps</span><span>Moon</span><span>Year</span><span>Photo</span><span>Countdown</span><span>Note</span><span>Daily Line</span><span>Palette</span></div>
         </article>
         <article class="tile t-3 gallery rv" style="--d:.08s">
           <span class="ico pos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s6 6.5 6 11a6 6 0 01-12 0c0-4.5 6-11 6-11z"/></svg></span>
           <h3>A gallery of styles.</h3>
           <p class="slim">Ready-made looks for every widget. Each comes in five colours, including your wallpaper's.</p>
-          <div class="big-num" style="margin-top:26px"><span data-count="1100" data-plus>1,100+</span></div><p>styles to pick from</p>
-          <div class="shot"><img src="assets/styles-12.jpg" alt="Widgetmood's Styles gallery" loading="lazy"></div>
+          <div class="big-num" style="margin-top:26px"><span data-count="1700" data-plus>1,700+</span></div><p>styles<span class="v"> with 1.3.0</span></p>
+          <div class="shot"><img src="assets/styles-13.jpg" alt="Widgetmood's Styles gallery" loading="lazy"></div>
+        </article>
+        <article class="tile t-6 fonts rv">
+          <div class="fonts-top"><h3>Numbers with character.</h3><p>Eight new fonts<span class="v"> in 1.3.0</span> for the time, the date and every other number. Puffy, slim, dotted or straight from the seventies.</p></div>
+          <div class="faces" role="img" aria-label="Widgets in four new number fonts: Magazine, Dots, Jelly and Sunshine"><img class="w1" src="assets/new/num-1.jpg" alt="" width="440" height="440" loading="lazy" decoding="async"><img class="w1" src="assets/new/num-2.jpg" alt="" width="440" height="440" loading="lazy" decoding="async"><img class="w1" src="assets/new/num-4.jpg" alt="" width="440" height="440" loading="lazy" decoding="async"><img class="w1" src="assets/new/num-6.jpg" alt="" width="440" height="440" loading="lazy" decoding="async"></div>
         </article>
         <article class="tile t-6 clocks rv">
           <div>
@@ -225,6 +281,11 @@
           </div>
           <div class="shot"><img src="assets/wallpapers.jpg" alt="Widgetmood's wallpaper collections" loading="lazy"></div>
         </article>
+        <article class="tile t-6 langs rv">
+          <h3>It speaks your language.</h3>
+          <p>Fifteen languages<span class="v"> with 1.3.0</span>, in the app and on your widgets.</p>
+          <div class="plats"><span lang="en">English</span><span lang="es">Español</span><span lang="pt">Português</span><span lang="fr">Français</span><span lang="de">Deutsch</span><span lang="it">Italiano</span><span lang="tr">Türkçe</span><span lang="ru">Русский</span><span lang="id">Bahasa Indonesia</span><span lang="vi">Tiếng Việt</span><span lang="th">ไทย</span><span lang="ja">日本語</span><span lang="ko">한국어</span><span lang="zh-Hans">简体中文</span><span lang="zh-Hant">繁體中文</span></div>
+        </article>
       </div>
     </div>
   </section>
@@ -233,9 +294,9 @@
     <div class="wrap"><div class="sec-head" style="margin-bottom:30px"><p class="eyebrow rv">A closer look</p><h2 class="display rv" style="--d:.08s">Made with care.</h2></div></div>
     <div class="rail" id="rail">
       <figure class="rv" style="--d:0.00s"><div class="phone" data-img="assets/home.jpg" data-alt="Widgetmood home screen with your wallpaper and widgets"></div><figcaption>Everything starts with your wallpaper</figcaption></figure>
-      <figure class="rv" style="--d:0.06s"><div class="phone" data-img="assets/styles-12.jpg" data-alt="Widgetmood Styles gallery with weather widgets in many styles"></div><figcaption>1,100+ styles, ready to use</figcaption></figure>
+      <figure class="rv" style="--d:0.06s"><div class="phone" data-img="assets/styles-13.jpg" data-alt="Widgetmood Styles gallery with weather widgets in many styles"></div><figcaption>1,700+ styles, ready to use</figcaption></figure>
       <figure class="rv" style="--d:0.12s"><div class="phone" data-img="assets/editor-11.jpg" data-alt="Widgetmood editor with a Focus timer widget"></div><figcaption>Change every detail</figcaption></figure>
-      <figure class="rv" style="--d:0.18s"><div class="phone" data-img="assets/themes-12.jpg" data-alt="Widgetmood themes: Mixtape, Goldfish and Ramen Bar"></div><figcaption>A theme for every mood</figcaption></figure>
+      <figure class="rv" style="--d:0.18s"><div class="phone" data-img="assets/themes-13.jpg" data-alt="Widgetmood themes: Love Note, Chocolate Box and Rose Garden"></div><figcaption>A theme for every mood</figcaption></figure>
       <figure class="rv" style="--d:0.24s"><div class="phone" data-img="assets/studio.jpg" data-alt="Widgetmood Wallpaper Studio"></div><figcaption>Paint your own wallpaper</figcaption></figure>
       <figure class="rv" style="--d:0.30s"><div class="phone dark" data-img="assets/home-dark.jpg" data-alt="Widgetmood home screen in Dark Mode"></div><figcaption>Just as good in the dark</figcaption></figure>
     </div>
@@ -256,15 +317,17 @@
         <h2 class="display rv" style="--d:.08s">Questions, answered.</h2>
       </div>
       <div class="faq rv" style="--d:.12s">
+        <!-- SOON: remove this question once 1.3.0 is on the App Store -->
+        <details><summary>When does 1.3.0 arrive?</summary><div class="ans"><p>It is in Apple's review now and comes out as soon as it is approved, as a free update. Until then the App Store has version 1.2.0, with 69 themes and 1,100+ styles. The new widgets, themes, fonts and languages on this page come with 1.3.0.</p></div></details>
         <details><summary>How do I add a widget to my Home Screen?</summary><div class="ans"><p>Save your widget in Widgetmood first. Then hold an empty spot on your Home Screen, tap Edit ▸ Add Widget, choose Widgetmood and pick the size you made. To show a different saved widget, hold it and tap Edit Widget. The app has a short guide that shows each step.</p></div></details>
         <details><summary>Does it work on the Lock Screen?</summary><div class="ans"><p>Yes. Widgetmood has round, rectangular and one-line Lock Screen widgets too.</p></div></details>
         <details><summary>Can Widgetmood change my wallpaper for me?</summary><div class="ans"><p>iOS doesn't let apps do that. Widgetmood saves the wallpaper to Photos, and you set it from there with Share ▸ Use as Wallpaper.</p></div></details>
         <details><summary>Does it replace my app icons?</summary><div class="ans"><p>No. Widgetmood makes widgets and wallpapers. The Home Screen preview in the app shows how they'll look together with your icons.</p></div></details>
         <details><summary>Which widgets can I tap?</summary><div class="ans"><p>Habit, Water, Focus and Mood all work from the Home Screen, without opening the app. You can tick off reminders too: tap one and it is marked as done in Reminders. This needs iOS 17 or later; on iOS 16, a tap opens the app.</p></div></details>
         <details><summary>Does it work with Tinted and Clear Home Screens?</summary><div class="ans"><p>Yes. Widgetmood widgets keep their patterns and stay readable in both. You can also give a single widget its own tinted or clear look in the editor.</p></div></details>
-        <details><summary>What is free, and what is Pro?</summary><div class="ans"><p>Every kind of widget is free, with seventeen themes and over 300 styles. Widgetmood Pro unlocks all 69 themes, every style and every wallpaper. You can pay monthly, yearly or once.</p></div></details>
+        <details><summary>What is free, and what is Pro?</summary><div class="ans"><p>Every kind of widget is free. With 1.3.0, so are 22 themes, over 450 styles and a starter wallpaper in every collection. Widgetmood Pro unlocks all 93 themes, every style, every wallpaper and the extra fonts. You can pay monthly, yearly with a 3-day free trial, or once.</p></div></details>
         <details><summary>What does Widgetmood need access to?</summary><div class="ans"><p>Only what the widget you make needs: Calendar for events, Reminders for to-dos, Motion for steps and your location for weather. Each one is your choice, and the rest of the app works without them.</p></div></details>
-        <details><summary>Which iPhones does it work on?</summary><div class="ans"><p>Any iPhone running iOS 16 or later, like iPhone 8 Plus. On iOS 26 and later you get the full app. On iOS 16 to 25 it opens a lighter version with the same look, themes and styles, but no animation. Photo widgets, Wallpaper Studio and the detailed editor need iOS 26.</p></div></details>
+        <details><summary>Which iPhones does it work on?</summary><div class="ans"><p>Any iPhone running iOS 16 or later, like iPhone 8 Plus. On iOS 26 and later you get the full app. On iOS 16 to 25 it opens a lighter version with the same look, themes and styles, but no animation. Photo widgets, Wallpaper Studio, the detailed editor and the Lock Screen timer need iOS 26.</p></div></details>
       </div>
       <div class="support-card rv" id="contact">
         <div>
@@ -293,6 +356,6 @@
 </footer>
 
 <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
-<script src="site.js?v=20261224c"></script>
+<script src="site.js?v=20261226b"></script>
 </body>
 </html>
