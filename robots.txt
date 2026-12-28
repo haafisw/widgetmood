@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://haafisw.github.io/widgetmood/sitemap.xml
