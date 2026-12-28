@@ -6,11 +6,6 @@
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
   const ease = (t) => 1 - Math.pow(1 - t, 3);
 
-  // Phones: real app captures (they include their own status bar).
-  $$('.phone[data-img]').forEach((p) => {
-    p.innerHTML = `<div class="scr"><i class="di" aria-hidden="true"></i><img src="${p.dataset.img}" alt="${p.dataset.alt || 'Widgetmood on iPhone'}" loading="lazy" decoding="async"></div>`;
-  });
-
   // Headline words rise one by one.
   $$('[data-words]').forEach((h) => {
     const walk = (node) => {
@@ -70,14 +65,19 @@
     const show = (n) => {
       at = n;
       frames.forEach((f, i) => f.classList.toggle('on', i === n));
-      b.setAttribute('aria-label', `${b.nextElementSibling.textContent} widget: ${labels[n]}. Tap to try it.`);
+      b.setAttribute('aria-label', `${b.nextElementSibling.textContent} widget: ${labels[n]}${/[.?!]$/.test(labels[n]) ? '' : '.'} Tap to try it.`);
       say.textContent = labels[n];
       if (!tick) return;
       clearInterval(timer); tick.classList.toggle('on', n > 0);
       if (n === 0) left = 1499;
       clock();
-      if (n === 1) timer = setInterval(() => { left = Math.max(0, left - 1); clock(); }, 1000);
+      if (n === 1) run();
     };
+    const run = () => { clearInterval(timer); timer = setInterval(() => { left = Math.max(0, left - 1); clock(); }, 1000); };
+    if (tick) new IntersectionObserver(([e]) => {
+      if (at !== 1) return;
+      if (e.isIntersecting) run(); else clearInterval(timer);   // the timer stops while it's off screen
+    }).observe(b);
     b.addEventListener('click', (e) => {
       const r = b.getBoundingClientRect(), key = e.detail === 0;   // detail 0: pressed with the keyboard
       const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
@@ -97,8 +97,9 @@
   const rail = $('#packRail');
   $$('[data-pack]').forEach((c) => c.addEventListener('click', () => {
     $$('[data-pack]').forEach((o) => o.setAttribute('aria-pressed', o === c));
-    $$('figure', rail).forEach((f) => { f.hidden = f.dataset.in !== c.dataset.pack; });
+    const shown = $$('figure', rail).filter((f) => { f.hidden = f.dataset.in !== c.dataset.pack; return !f.hidden; });
     rail.scrollLeft = 0;
+    $('#packSay').textContent = `Showing ${shown.length} ${c.textContent} themes`;
   }));
 
   // Smooth FAQ open/close.
@@ -120,6 +121,23 @@
 
   // Nav glass after scrolling.
   const nav = $('#nav');
+
+  // Mobile menu: opens below the header, closes on Esc, a link or a click outside.
+  const toggle = $('.nav-toggle'), menu = $('#navLinks');
+  if (toggle && menu) {
+    const isOpen = () => toggle.getAttribute('aria-expanded') === 'true';
+    const setOpen = (open, refocus) => {
+      toggle.setAttribute('aria-expanded', String(open));
+      menu.classList.toggle('open', open);
+      if (open) $('a', menu)?.focus();
+      else if (refocus) toggle.focus();
+    };
+    toggle.addEventListener('click', () => setOpen(!isOpen()));
+    menu.addEventListener('click', (e) => { if (e.target.closest('a')) setOpen(false); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && isOpen()) setOpen(false, true); });
+    document.addEventListener('click', (e) => { if (isOpen() && !menu.contains(e.target) && !toggle.contains(e.target)) setOpen(false); });
+    matchMedia('(min-width: 901px)').addEventListener('change', (e) => { if (e.matches && isOpen()) setOpen(false); });
+  }
 
   // Story: the matched widgets are revealed as you scroll through the pinned section.
   const story = $('#how'), compare = $('#compare'), cColours = $('#cColours'), cWidgets = $('#cWidgets'), swatches = $$('.swatches i');
@@ -147,7 +165,7 @@
         let p;
         if (innerWidth > 900) { const r = story.getBoundingClientRect(); p = clamp(-r.top / (r.height - vh)); }
         else { const r = compare.getBoundingClientRect(); p = clamp((vh * .85 - r.top) / (vh * .6)); }
-        if (reduce) p = .5;
+        if (reduce) p = 1;   // reduced motion: show the finished match
         const k = ease(clamp(p / .9));
         compare.style.setProperty('--cut', `${(k * 100).toFixed(2)}%`);
         compare.style.setProperty('--a', clamp((k - .3) * 5).toFixed(2));
@@ -168,7 +186,9 @@
     $$('a[href^="#"]').forEach((a) => a.addEventListener('click', (e) => {
       const id = a.getAttribute('href'); if (id.length < 2) return;
       const t = $(id); if (!t) return;
-      e.preventDefault(); lenis.scrollTo(t, { offset: -40 });
+      e.preventDefault();
+      // Same landing spot as the CSS scroll-margin-top, so every nav link lands on its section's label.
+      lenis.scrollTo(t, { offset: -(parseFloat(getComputedStyle(t).scrollMarginTop) || 0) });
     }));
   }
   const loop = (t) => { lenis?.raf(t); frame(); requestAnimationFrame(loop); };
