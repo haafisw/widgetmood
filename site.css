@@ -9,7 +9,7 @@
   /* Brand tokens: change these to restyle the site. Values are the ones the site already used. */
   --accent: var(--peri); --accent-2: var(--peri2); --accent-deep: var(--peri-deep);
   --accent-gradient: linear-gradient(110deg, var(--peri2), var(--peri) 55%, var(--peri-deep));
-  --brand-gradient: linear-gradient(150deg, #ff5c98, #6e4bff);
+  --brand-gradient: linear-gradient(150deg, #d74d84, #603fd8);   /* the same pink and violet, about 18% deeper, so white text reads at 4.5:1 */
   --icon-gradient: linear-gradient(160deg, #ff7fb0, #6e4bff);
   --bg: var(--page); --surface: var(--soft); --muted: var(--mute); --radius: var(--r);
   --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", system-ui, sans-serif;
@@ -142,7 +142,7 @@ section { position: relative; }
 .tile.dark { background: #0c0d12; color: #fff; }
 .tile.dark p { color: rgba(255,255,255,.62); }
 .tile.peri { background: var(--brand-gradient); color: #fff; }
-.tile.peri p { color: rgba(255,255,255,.82); }
+.tile.peri p { color: #fff; }
 .big-num { font-size: clamp(56px, 7vw, 92px); font-weight: 700; letter-spacing: -.05em; line-height: 1; font-variant-numeric: tabular-nums; }
 .plats { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
 .plats span { padding: 9px 15px; border-radius: 999px; background: var(--card); border: 1px solid var(--line); font-size: 14px; font-weight: 600; transition: transform .4s var(--ease), background .3s; }
