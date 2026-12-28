@@ -65,14 +65,19 @@
     const show = (n) => {
       at = n;
       frames.forEach((f, i) => f.classList.toggle('on', i === n));
-      b.setAttribute('aria-label', `${b.nextElementSibling.textContent} widget: ${labels[n]}. Tap to try it.`);
+      b.setAttribute('aria-label', `${b.nextElementSibling.textContent} widget: ${labels[n]}${/[.?!]$/.test(labels[n]) ? '' : '.'} Tap to try it.`);
       say.textContent = labels[n];
       if (!tick) return;
       clearInterval(timer); tick.classList.toggle('on', n > 0);
       if (n === 0) left = 1499;
       clock();
-      if (n === 1) timer = setInterval(() => { left = Math.max(0, left - 1); clock(); }, 1000);
+      if (n === 1) run();
     };
+    const run = () => { clearInterval(timer); timer = setInterval(() => { left = Math.max(0, left - 1); clock(); }, 1000); };
+    if (tick) new IntersectionObserver(([e]) => {
+      if (at !== 1) return;
+      if (e.isIntersecting) run(); else clearInterval(timer);   // the timer stops while it's off screen
+    }).observe(b);
     b.addEventListener('click', (e) => {
       const r = b.getBoundingClientRect(), key = e.detail === 0;   // detail 0: pressed with the keyboard
       const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
@@ -92,8 +97,9 @@
   const rail = $('#packRail');
   $$('[data-pack]').forEach((c) => c.addEventListener('click', () => {
     $$('[data-pack]').forEach((o) => o.setAttribute('aria-pressed', o === c));
-    $$('figure', rail).forEach((f) => { f.hidden = f.dataset.in !== c.dataset.pack; });
+    const shown = $$('figure', rail).filter((f) => { f.hidden = f.dataset.in !== c.dataset.pack; return !f.hidden; });
     rail.scrollLeft = 0;
+    $('#packSay').textContent = `Showing ${shown.length} ${c.textContent} themes`;
   }));
 
   // Smooth FAQ open/close.
