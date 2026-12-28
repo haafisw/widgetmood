@@ -163,7 +163,9 @@
     $$('a[href^="#"]').forEach((a) => a.addEventListener('click', (e) => {
       const id = a.getAttribute('href'); if (id.length < 2) return;
       const t = $(id); if (!t) return;
-      e.preventDefault(); lenis.scrollTo(t, { offset: -40 });
+      e.preventDefault();
+      // Same landing spot as the CSS scroll-margin-top, so every nav link lands on its section's label.
+      lenis.scrollTo(t, { offset: -(parseFloat(getComputedStyle(t).scrollMarginTop) || 0) });
     }));
   }
   const loop = (t) => { lenis?.raf(t); frame(); requestAnimationFrame(loop); };
