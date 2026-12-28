@@ -6,11 +6,6 @@
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
   const ease = (t) => 1 - Math.pow(1 - t, 3);
 
-  // Phones: real app captures (they include their own status bar).
-  $$('.phone[data-img]').forEach((p) => {
-    p.innerHTML = `<div class="scr"><i class="di" aria-hidden="true"></i><img src="${p.dataset.img}" alt="${p.dataset.alt || 'Widgetmood on iPhone'}" loading="lazy" decoding="async"></div>`;
-  });
-
   // Headline words rise one by one.
   $$('[data-words]').forEach((h) => {
     const walk = (node) => {
@@ -147,7 +142,7 @@
         let p;
         if (innerWidth > 900) { const r = story.getBoundingClientRect(); p = clamp(-r.top / (r.height - vh)); }
         else { const r = compare.getBoundingClientRect(); p = clamp((vh * .85 - r.top) / (vh * .6)); }
-        if (reduce) p = .5;
+        if (reduce) p = 1;   // reduced motion: show the finished match
         const k = ease(clamp(p / .9));
         compare.style.setProperty('--cut', `${(k * 100).toFixed(2)}%`);
         compare.style.setProperty('--a', clamp((k - .3) * 5).toFixed(2));

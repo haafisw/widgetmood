@@ -22,7 +22,8 @@
 <link rel="icon" type="image/png" sizes="96x96" href="assets/favicon-96.png">
 <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
-<link rel="stylesheet" href="site.css?v=20261226b">
+<link rel="stylesheet" href="site.css?v=20261228a">
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
 
@@ -43,18 +44,18 @@
     </div>
     <div class="wrap">
       <picture><source srcset="assets/logo-dark.png" media="(prefers-color-scheme: dark)"><img class="logo hero-logo" src="assets/logo.png" alt="" width="96" height="96"></picture>
-      <h1 class="display words" data-words>Widgets that match your <span class="accent">mood.</span></h1>
-      <p class="lede rv" style="--d:.35s">Pick a wallpaper. Widgetmood reads its colours and dresses every widget on your iPhone to match.</p>
-      <div class="cta rv" style="--d:.5s">
+      <h1 class="display hero-in">Widgets that match your <span class="accent">mood.</span></h1>
+      <p class="lede hero-in" style="--d:.05s">Pick a wallpaper. Widgetmood reads its colours and dresses every widget on your iPhone to match.</p>
+      <div class="cta hero-in" style="--d:.1s">
         <a class="btn btn-ink" href="https://apps.apple.com/app/id6847757637" target="_blank" rel="noopener"><svg class="apple-logo" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>Download on the App Store</a>
         <a class="btn btn-ghost" href="#how">See how it works <span class="arr">→</span></a>
       </div>
-      <p class="note rv" style="--d:.6s">For iPhone with iOS 16 or later · No account · No ads · No tracking</p>
+      <p class="note hero-in" style="--d:.15s">For iPhone with iOS 16 or later · No account · No ads · No tracking</p>
     </div>
     <div class="stage" id="stage">
-      <div class="phone p-left" data-par="-0.10" data-img="assets/home.jpg" data-alt="Widgetmood home screen"></div>
-      <div class="phone p-center dark" data-par="0" data-img="assets/hero.jpg" data-alt="Matching widgets on a sunset wallpaper, shown in Widgetmood's Home Screen preview"></div>
-      <div class="phone p-right dark" data-par="-0.10" data-img="assets/hero-night.jpg" data-alt="The same widgets matched to a night wallpaper"></div>
+      <div class="phone p-left" data-par="-0.10"><div class="scr"><i class="di" aria-hidden="true"></i><img src="assets/home.jpg" alt="Widgetmood home screen" width="660" height="1434" loading="lazy" decoding="async"></div></div>
+      <div class="phone p-center dark" data-par="0"><div class="scr"><i class="di" aria-hidden="true"></i><img src="assets/hero.jpg" alt="Matching widgets on a sunset wallpaper, shown in Widgetmood's Home Screen preview" width="660" height="1434" fetchpriority="high" decoding="async"></div></div>
+      <div class="phone p-right dark" data-par="-0.10"><div class="scr"><i class="di" aria-hidden="true"></i><img src="assets/hero-night.jpg" alt="The same widgets matched to a night wallpaper" width="660" height="1434" loading="lazy" decoding="async"></div></div>
       <div class="chip" data-par="-0.22" style="left:calc(50% - 655px);top:540px">
         <span class="ico pos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span>
         <span><b>Matched in one tap</b><small>Colours from your wallpaper</small></span>
@@ -75,8 +76,8 @@
         <p class="lede rv" style="--d:.2s;margin-top:22px">Widgetmood finds the main colours in your wallpaper and repaints your widgets with them. Your text, fonts and layout stay the way you made them.</p>
         <div class="swatches rv" style="--d:.25s" aria-hidden="true"><i style="--c:#EE719E"></i><i style="--c:#B72E54"></i><i style="--c:#CD6C87"></i><i style="--c:#DC98AB"></i><i style="--c:#E6B7C4"></i><i style="--c:#EECDD6"></i></div>
         <div class="count rv" style="--d:.3s">
-          <div><b id="cColours">0</b><span>Colours found</span></div>
-          <div><b id="cWidgets">0</b><span>Widgets matched</span></div>
+          <div><b id="cColours">6</b><span>Colours found</span></div>
+          <div><b id="cWidgets">3</b><span>Widgets matched</span></div>
           <div><b>1</b><span>Tap</span></div>
         </div>
       </div>
@@ -291,12 +292,12 @@
   <section class="sec" id="look" style="padding-top:60px;padding-bottom:80px">
     <div class="wrap"><div class="sec-head" style="margin-bottom:30px"><p class="eyebrow rv">A closer look</p><h2 class="display rv" style="--d:.08s">Made with care.</h2></div></div>
     <div class="rail" id="rail">
-      <figure class="rv" style="--d:0.00s"><div class="phone" data-img="assets/home.jpg" data-alt="Widgetmood home screen with your wallpaper and widgets"></div><figcaption>Everything starts with your wallpaper</figcaption></figure>
-      <figure class="rv" style="--d:0.06s"><div class="phone" data-img="assets/styles-13.jpg" data-alt="Widgetmood Styles gallery with weather widgets in many styles"></div><figcaption>1,700+ styles, ready to use</figcaption></figure>
-      <figure class="rv" style="--d:0.12s"><div class="phone" data-img="assets/editor-11.jpg" data-alt="Widgetmood editor with a Focus timer widget"></div><figcaption>Change every detail</figcaption></figure>
-      <figure class="rv" style="--d:0.18s"><div class="phone" data-img="assets/themes-13.jpg" data-alt="Widgetmood themes: Love Note, Chocolate Box and Rose Garden"></div><figcaption>A theme for every mood</figcaption></figure>
-      <figure class="rv" style="--d:0.24s"><div class="phone" data-img="assets/studio.jpg" data-alt="Widgetmood Wallpaper Studio"></div><figcaption>Paint your own wallpaper</figcaption></figure>
-      <figure class="rv" style="--d:0.30s"><div class="phone dark" data-img="assets/home-dark.jpg" data-alt="Widgetmood home screen in Dark Mode"></div><figcaption>Just as good in the dark</figcaption></figure>
+      <figure class="rv" style="--d:0.00s"><div class="phone"><div class="scr"><i class="di" aria-hidden="true"></i><img src="assets/home.jpg" alt="Widgetmood home screen with your wallpaper and widgets" width="660" height="1434" loading="lazy" decoding="async"></div></div><figcaption>Everything starts with your wallpaper</figcaption></figure>
+      <figure class="rv" style="--d:0.06s"><div class="phone"><div class="scr"><i class="di" aria-hidden="true"></i><img src="assets/styles-13.jpg" alt="Widgetmood Styles gallery with weather widgets in many styles" width="660" height="1434" loading="lazy" decoding="async"></div></div><figcaption>1,700+ styles, ready to use</figcaption></figure>
+      <figure class="rv" style="--d:0.12s"><div class="phone"><div class="scr"><i class="di" aria-hidden="true"></i><img src="assets/editor-11.jpg" alt="Widgetmood editor with a Focus timer widget" width="660" height="1434" loading="lazy" decoding="async"></div></div><figcaption>Change every detail</figcaption></figure>
+      <figure class="rv" style="--d:0.18s"><div class="phone"><div class="scr"><i class="di" aria-hidden="true"></i><img src="assets/themes-13.jpg" alt="Widgetmood themes: Love Note, Chocolate Box and Rose Garden" width="660" height="1434" loading="lazy" decoding="async"></div></div><figcaption>A theme for every mood</figcaption></figure>
+      <figure class="rv" style="--d:0.24s"><div class="phone"><div class="scr"><i class="di" aria-hidden="true"></i><img src="assets/studio.jpg" alt="Widgetmood Wallpaper Studio" width="660" height="1434" loading="lazy" decoding="async"></div></div><figcaption>Paint your own wallpaper</figcaption></figure>
+      <figure class="rv" style="--d:0.30s"><div class="phone dark"><div class="scr"><i class="di" aria-hidden="true"></i><img src="assets/home-dark.jpg" alt="Widgetmood home screen in Dark Mode" width="660" height="1434" loading="lazy" decoding="async"></div></div><figcaption>Just as good in the dark</figcaption></figure>
     </div>
   </section>
 
@@ -351,7 +352,7 @@
   </div>
 </footer>
 
-<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
-<script src="site.js?v=20261226b"></script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" defer></script>
+<script src="site.js?v=20261228a" defer></script>
 </body>
 </html>
