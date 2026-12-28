@@ -38,7 +38,24 @@ picture { display: contents; }
 .btn-ghost { color: var(--peri); padding: 0 6px; }
 .btn-ghost:hover .arr { transform: translateX(4px); }
 .arr { transition: transform .4s var(--ease); display: inline-block; }
-.btn-sm { height: 34px; padding: 0 16px; font-size: 13px; }
+.btn-sm { position: relative; height: 34px; padding: 0 16px; font-size: 13px; }
+/* Small links and buttons keep their look but get a 44px tall touch area. */
+.btn-sm::after { content: ""; position: absolute; inset: -5px 0; }
+.brand { padding-block: 8px; margin-block: -8px; }
+.nav-links a { padding-block: 12px; }
+footer nav a { display: inline-block; padding-block: 12px; margin-block: -12px; }
+
+/* Mobile menu (only with the script; without it the header shows the logo and the App Store button as before) */
+.nav-toggle { display: none; }
+@media (max-width: 900px) {
+  .js .nav-toggle { display: inline-grid; place-items: center; flex: none; width: 44px; height: 44px; margin: 0 -10px 0 6px; border: 0; border-radius: 12px; background: none; color: var(--ink); cursor: pointer; }
+  .nav-toggle span { display: block; width: 18px; height: 8px; border-top: 2px solid currentColor; border-bottom: 2px solid currentColor; transition: transform .4s var(--ease); }
+  .nav-toggle[aria-expanded="true"] span { transform: scaleY(.25); }
+  .nav .btn-sm { margin-left: auto; }
+  .js .nav-links.open { display: flex; position: absolute; top: 56px; left: 12px; right: 12px; flex-direction: column; gap: 0; padding: 8px; border-radius: 20px; background: var(--card); border: 1px solid var(--line); box-shadow: 0 30px 60px -20px rgba(20,12,18,.35); font-size: 17px; color: var(--ink); }
+  .js .nav-links.open a { padding: 11px 14px; border-radius: 12px; }
+  .js .nav-links.open a:hover { background: var(--soft); }
+}
 
 /* Logo */
 .logo { display: inline-block; border-radius: 23%; }
@@ -260,7 +277,7 @@ footer nav { display: flex; gap: 22px; } footer a:hover { color: var(--ink); }
   .compare.phone { --pw: min(290px, 74vw); }
 }
 .btn { white-space: nowrap; } .btn .apple-logo, .brand .logo { flex: none; }
-@media (max-width: 359px) { .nav-app { display: none; } }
+@media (max-width: 420px) { .nav-app { display: none; } }
 
 /* New in 1.1.0 */
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }

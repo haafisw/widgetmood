@@ -116,6 +116,23 @@
   // Nav glass after scrolling.
   const nav = $('#nav');
 
+  // Mobile menu: opens below the header, closes on Esc, a link or a click outside.
+  const toggle = $('.nav-toggle'), menu = $('#navLinks');
+  if (toggle && menu) {
+    const isOpen = () => toggle.getAttribute('aria-expanded') === 'true';
+    const setOpen = (open, refocus) => {
+      toggle.setAttribute('aria-expanded', String(open));
+      menu.classList.toggle('open', open);
+      if (open) $('a', menu)?.focus();
+      else if (refocus) toggle.focus();
+    };
+    toggle.addEventListener('click', () => setOpen(!isOpen()));
+    menu.addEventListener('click', (e) => { if (e.target.closest('a')) setOpen(false); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && isOpen()) setOpen(false, true); });
+    document.addEventListener('click', (e) => { if (isOpen() && !menu.contains(e.target) && !toggle.contains(e.target)) setOpen(false); });
+    matchMedia('(min-width: 901px)').addEventListener('change', (e) => { if (e.matches && isOpen()) setOpen(false); });
+  }
+
   // Story: the matched widgets are revealed as you scroll through the pinned section.
   const story = $('#how'), compare = $('#compare'), cColours = $('#cColours'), cWidgets = $('#cWidgets'), swatches = $$('.swatches i');
 
